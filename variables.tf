@@ -5,11 +5,18 @@ Required:
     - transit_gateway_attachment_id
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     transit_gateway_attachment_id = string
     region                        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

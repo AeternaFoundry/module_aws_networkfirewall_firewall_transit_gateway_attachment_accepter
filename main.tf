@@ -3,5 +3,13 @@ resource "aws_networkfirewall_firewall_transit_gateway_attachment_accepter" "net
 
   transit_gateway_attachment_id = each.value.transit_gateway_attachment_id
   region                        = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
